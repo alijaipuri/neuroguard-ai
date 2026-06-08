@@ -1,0 +1,11 @@
+id,name,email,phone,ssn,dob,address,credit_card
+1,John Smith,john.smith@gmail.com,9876543210,123-45-6789,1990-05-12,"123 Main St, NY",4111111111111111
+2,Jane Doe,jane.doe@yahoo.com,8765432109,987-65-4321,1985-08-22,"456 Oak Ave, CA",5500005555555559
+3,Robert Johnson,r.johnson@hotmail.com,7654321098,456-78-9012,1978-03-15,"789 Pine Rd, TX",340000000000009
+4,Emily Davis,emily.d@gmail.com,6543210987,321-09-8765,1995-11-30,"321 Elm St, FL",6011111111111117
+5,Michael Brown,mbrown@outlook.com,5432109876,654-32-1098,1982-07-04,"654 Maple Dr, IL",3530111333300000
+6,Sarah Wilson,swilson@company.com,4321098765,789-01-2345,1991-09-18,"987 Cedar Ln, WA",6304000000000000
+7,David Lee,dlee@enterprise.org,3210987654,012-34-5678,1975-12-25,"147 Birch Blvd, OR",6011000990139424
+8,Lisa Martinez,lmartinez@corp.net,2109876543,345-67-8901,1988-02-14,"258 Willow Way, CO",5425233430109903
+9,James Taylor,jtaylor@business.com,1098765432,678-90-1234,1993-06-08,"369 Ash Ave, AZ",2222420000001113
+10,Amanda Anderson,aanderson@firm.io,9087654321,901-23-4567,1980-10-31,"741 Spruce St, NV",5893830000000000

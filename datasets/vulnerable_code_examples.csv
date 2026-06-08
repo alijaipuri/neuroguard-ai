@@ -1,0 +1,16 @@
+id,language,vulnerability_type,severity,code_snippet,description
+1,Python,SQL Injection,CRITICAL,"query = 'SELECT * FROM users WHERE id = ' + user_id",Direct string concatenation in SQL query
+2,JavaScript,XSS,HIGH,"element.innerHTML = userInput",Unsanitized user input assigned to innerHTML
+3,Python,Hardcoded Secret,CRITICAL,"API_KEY = 'sk-abc123secretkey'",API key hardcoded in source code
+4,Java,Path Traversal,HIGH,"new File(userInput + '/config.xml')",User-controlled path used in file operation
+5,Python,Command Injection,CRITICAL,"os.system('ping ' + user_host)",User input passed directly to shell command
+6,JavaScript,Prototype Pollution,HIGH,"obj[userKey] = userValue",Unvalidated key assignment allows prototype pollution
+7,Python,Insecure Deserialization,CRITICAL,"pickle.loads(user_data)",Deserializing untrusted user data with pickle
+8,PHP,File Inclusion,HIGH,"include($_GET['page'] . '.php')",User-controlled file inclusion parameter
+9,Python,Weak Cryptography,MEDIUM,"hashlib.md5(password).hexdigest()",MD5 used for password hashing
+10,JavaScript,CSRF,MEDIUM,"fetch('/delete', {method: 'POST', body: id})",No CSRF token in state-changing request
+11,Python,Open Redirect,MEDIUM,"redirect(request.args.get('next'))",Unvalidated redirect destination
+12,Java,XXE,HIGH,"DocumentBuilderFactory.newInstance().newDocumentBuilder()",XML parser with external entity processing enabled
+13,Python,Race Condition,MEDIUM,"if os.path.exists(f): open(f, 'w')",TOCTOU race condition in file check and open
+14,JavaScript,Regex DoS,LOW,"new RegExp(userPattern)",User-controlled regex can cause ReDoS
+15,Python,Insufficient Logging,LOW,"except: pass",Silent exception catch prevents security event logging

@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: neuroguard-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - neuroguard-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neuroguard-backend
+    restart: unless-stopped
+    ports:
+      - "9001:9001"
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/neuroguard
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - reports_data:/tmp/neuroguard_reports
+      - uploads_data:/tmp/neuroguard_uploads
+    depends_on:
+      - mongo
+    networks:
+      - neuroguard-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: neuroguard-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:9001
+    depends_on:
+      - backend
+    networks:
+      - neuroguard-net
+
+volumes:
+  mongo_data:
+  reports_data:
+  uploads_data:
+
+networks:
+  neuroguard-net:
+    driver: bridge

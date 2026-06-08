@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+groq
+pymongo
+motor
+python-multipart
+python-dotenv
+pandas
+numpy
+reportlab
+pydantic
+httpx
+aiofiles
+scikit-learn
+scipy
